@@ -1,7 +1,7 @@
 Summary: Library of functions for manipulating TIFF format image files
 Name: libtiff
 Version: 4.0.3
-Release: 9%{?dist}
+Release: 14%{?dist}
 
 License: libtiff
 Group: System Environment/Libraries
@@ -18,6 +18,10 @@ Patch5: libtiff-CVE-2013-1960.patch
 Patch6: libtiff-CVE-2013-1961.patch
 Patch7: libtiff-manpage-update.patch
 Patch8: libtiff-make-check.patch
+Patch9: libtiff-CVE-2013-4231.patch
+Patch10: libtiff-CVE-2013-4232.patch
+Patch11: libtiff-CVE-2013-4244.patch
+Patch12: libtiff-CVE-2013-4243.patch
 
 BuildRequires: zlib-devel libjpeg-devel jbigkit-devel
 BuildRequires: libtool automake autoconf pkgconfig
@@ -77,6 +81,10 @@ image files using the libtiff library.
 %patch6 -p1
 %patch7 -p1
 %patch8 -p1
+%patch9 -p1
+%patch10 -p1
+%patch11 -p1
+%patch12 -p1
 
 # Use build system's libtool.m4, not the one in the package.
 rm -f libtool.m4
@@ -181,6 +189,23 @@ find html -name 'Makefile*' | xargs rm
 %{_mandir}/man1/*
 
 %changelog
+* Thu Feb 13 2014 Petr Hracek <phracek@redhat.com> - 4.0.3-14
+- Resolves: #996827 CVE-2013-4243 libtiff various flaws
+
+* Fri Jan 24 2014 Daniel Mach <dmach@redhat.com> - 4.0.3-13
+- Mass rebuild 2014-01-24
+
+* Fri Dec 27 2013 Daniel Mach <dmach@redhat.com> - 4.0.3-12
+- Mass rebuild 2013-12-27
+
+* Wed Dec 18 2013 Petr Hracek <phracek@redhat.com> - 4.0.3-11
+- Correct man page option -W
+Resolves: #510240
+
+* Thu Dec 12 2013 Petr Hracek <phracek@redhat.com> - 4.0.3-10
+- Resolves: #996827  CVE-2013-4231 CVE-2013-4232 CVE-2013-4243 CVE-2013-4244
+  libtiff various flaws
+
 * Mon Oct 21 2013 Petr Hracek <phracek@redhat.com> - 4.0.3-9
 - Resolves: #1017070 - make check moved to %check section
 
