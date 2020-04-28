@@ -1,7 +1,7 @@
 Summary:       Library of functions for manipulating TIFF format image files
 Name:          libtiff
 Version:       4.0.9
-Release:       15%{?dist}
+Release:       17%{?dist}
 License:       libtiff
 Group:         System Environment/Libraries
 URL:           http://www.simplesystems.org/libtiff/
@@ -21,6 +21,7 @@ Patch9:        libtiff-coverity.patch
 Patch10:       libtiff-CVE-2018-18557.patch
 Patch11:       libtiff-CVE-2018-18661.patch
 Patch12:       libtiff-CVE-2018-12900.patch
+Patch13:       libtiff-CVE-2019-14973.patch
 
 BuildRequires: gcc, gcc-c++
 BuildRequires: zlib-devel libjpeg-devel jbigkit-devel
@@ -85,6 +86,7 @@ image files using the libtiff library.
 %patch10 -p1
 %patch11 -p1
 %patch12 -p1
+%patch13 -p1
 
 # Use build system's libtool.m4, not the one in the package.
 rm -f libtool.m4
@@ -188,6 +190,12 @@ find html -name 'Makefile*' | xargs rm
 %{_mandir}/man1/*
 
 %changelog
+* Thu Nov 28 2019 Nikola Forró <nforro@redhat.com> - 4.0.9-17
+- Add upstream test suite and enable it in gating
+
+* Wed Nov 27 2019 Nikola Forró <nforro@redhat.com> - 4.0.9-16
+- Fix CVE-2019-14973 (#1755705)
+
 * Wed Jun 12 2019 Nikola Forró <nforro@redhat.com> - 4.0.9-15
 - Fix DIVIDE_BY_ZERO in patch for CVE-2018-12900 (#1595579)
 
