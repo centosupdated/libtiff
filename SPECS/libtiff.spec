@@ -1,7 +1,7 @@
 Summary:       Library of functions for manipulating TIFF format image files
 Name:          libtiff
 Version:       4.0.9
-Release:       20%{?dist}
+Release:       21%{?dist}
 License:       libtiff
 Group:         System Environment/Libraries
 URL:           http://www.simplesystems.org/libtiff/
@@ -26,6 +26,7 @@ Patch14:       libtiff-CVE-2019-17546.patch
 Patch15:       libtiff-CVE-2020-35521_CVE-2020-35522.patch
 Patch16:       libtiff-CVE-2020-35523.patch
 Patch17:       libtiff-CVE-2020-35524.patch
+Patch18:       libtiff-CVE-2020-19131.patch
 
 BuildRequires: gcc, gcc-c++
 BuildRequires: zlib-devel libjpeg-devel jbigkit-devel
@@ -95,6 +96,7 @@ image files using the libtiff library.
 %patch15 -p1
 %patch16 -p1
 %patch17 -p1
+%patch18 -p1
 
 # Use build system's libtool.m4, not the one in the package.
 rm -f libtool.m4
@@ -198,6 +200,9 @@ find html -name 'Makefile*' | xargs rm
 %{_mandir}/man1/*
 
 %changelog
+* Wed Sep 29 2021 Nikola Forró <nforro@redhat.com> - 4.0.9-21
+- Fix CVE-2020-19131 (#2006535)
+
 * Thu Apr 29 2021 Nikola Forró <nforro@redhat.com> - 4.0.9-20
 - Rebuild for fixed binutils (#1954437)
 
