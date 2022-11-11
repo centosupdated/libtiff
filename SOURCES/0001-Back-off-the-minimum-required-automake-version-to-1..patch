@@ -38,6 +38,3 @@ index 2052487c..227f228f 100644
  
  LIBTIFF = $(top_builddir)/libtiff/libtiff.la
  
--- 
-2.34.1
-
