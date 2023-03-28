@@ -38,6 +38,3 @@ index bd23c9e5..ff7b9c22 100644
  				t2p->t2p_error = T2P_ERR_ERROR;
  				return(0);
  			}
--- 
-2.34.1
-
